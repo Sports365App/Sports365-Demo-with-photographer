@@ -173,7 +173,7 @@ const EXPLAIN = {
   'parent-id': ['COPPA requires a "verifiable" method for under-13s. These are common FTC-approved ways.', 'In the real app this step is handled by a consent provider, so Sports365 never stores card or ID details.'],
   'parent-child': ['The parent creates the child\'s profile, not the child.', 'For teens, the parent confirms the existing account.'],
   'parent-home': ['The parent sees everything their athlete sees, plus the controls.', 'The parent can review, download or delete their child\'s info at any time.'],
-  'adult-form': ['18+ accounts sign up normally.']
+  'adult-form': ['18+ accounts sign up normally.', 'Coach, trainer and photographer accounts start a 30-day free trial. Athlete and parent accounts are always free.']
 };
 function renderSide() {
   $('#explain').innerHTML = `<ul>${(EXPLAIN[S.step] || []).map(t => `<li>${t}</li>`).join('')}</ul>`;
@@ -259,8 +259,8 @@ V['teen-defaults'] = () => `${steps(['Who you are', 'Age', 'Account', 'Safety'],
 
 V['athlete-home'] = () => {
   const limited = S.bracket === '13-15' && !S.linked, u13 = S.bracket === 'u13';
-  return `<div class="home"><div class="hdr"><div><small>${u13 ? 'Managed by your parent' : 'Athlete account'} · ${BRACKET[S.bracket] || ''}</small><h2>Hey ${esc(S.athlete.first || 'Jordan')} 👋</h2></div>
-    <span class="badge ${S.linked ? 'b-ok' : 'b-wait'}">${S.linked ? 'Parent linked' : 'Parent not linked'}</span></div>
+  return `<div class="home"><div class="hdr"><div><small>${u13 ? 'Managed by your parent' : 'Athlete account'} · ${BRACKET[S.bracket] || ''} · Free</small><h2>Hey ${esc(S.athlete.first || 'Jordan')} 👋</h2></div>
+    ${S.bracket === '18' ? '<span class="badge b-ok">Free account</span>' : `<span class="badge ${S.linked ? 'b-ok' : 'b-wait'}">${S.linked ? 'Parent linked' : 'Parent not linked'}</span>`}</div>
   ${limited ? `<div class="box warn"><h3>Your account is limited</h3><p class="note" style="color:#fed7aa">Link a parent to unlock messages, sessions and highlights.</p><div class="btns"><button class="btn btn-primary btn-sm" type="button" data-go="teen-link">Link a parent</button></div></div>` : ''}
   <div class="tiles">
     <div class="tile"><b>Team schedule · Eastside Elite 15U</b><div class="ev"><b>Practice</b><span>Mon 6:30 PM</span></div><div class="ev"><b>Practice</b><span>Wed 6:30 PM</span></div><div class="ev"><b>Game vs. Northgate</b><span>Sat 1:00 PM</span></div></div>
@@ -268,7 +268,7 @@ V['athlete-home'] = () => {
     <div class="tile${limited ? ' locked' : ''}"><b>Highlights</b><p>12 photos from Saturday's game</p><p>Private to your team</p></div>
     <div class="tile${limited ? ' locked' : ''}"><b>Team messages</b><p>"Bring white and black jerseys." · Coach Jordan</p><p>Parents are copied on coach messages</p></div>
   </div>
-  <div class="btns">${!S.linked ? '<button class="btn btn-ghost btn-sm" type="button" data-go="parent-start">Demo: open the parent\'s invite →</button>' : ''}<button class="btn btn-ghost btn-sm" type="button" data-go="parent-home">See the parent's view →</button></div></div>`;
+  <div class="btns">${S.bracket === '18' ? '<button class="btn btn-ghost btn-sm" type="button" id="restart">Try another age</button>' : ''}${S.bracket !== '18' && !S.linked ? '<button class="btn btn-ghost btn-sm" type="button" data-go="parent-start">Demo: open the parent\'s invite →</button>' : ''}${S.bracket !== '18' ? '<button class="btn btn-ghost btn-sm" type="button" data-go="parent-home">See the parent\'s view →</button>' : ''}</div></div>`;
 };
 
 V['parent-start'] = () => {
@@ -334,11 +334,12 @@ V['parent-home'] = () => `<div class="home"><div class="hdr"><div><small>Parent 
   </div>
   <div class="btns"><button class="btn btn-ghost btn-sm" type="button" data-go="athlete-home">See ${esc(S.athlete.first || 'the athlete')}'s view →</button><button class="btn btn-ghost btn-sm" type="button" id="restart">Try another age</button></div></div>`;
 
-V['adult-form'] = () => `${steps(['Who you are', 'Age', 'Account'], 2)}
-  <h1>Start your <span>30-day</span> free trial</h1><p class="lead">No credit card needed.</p>
+V['adult-form'] = () => { const ath = S.role === 'athlete'; return `${steps(['Who you are', 'Age', 'Account'], 2)}
+  ${ath ? '<h1>Create your <span>athlete</span> account</h1><p class="lead">Free forever. No credit card, no trial.</p>' : '<h1>Start your <span>30-day</span> free trial</h1><p class="lead">No credit card needed.</p>'}
   <form class="form" id="adult-form"><div class="row2"><label class="field">First name<input required placeholder="Jordan"></label><label class="field">Last name<input required placeholder="Reed"></label></div>
   <label class="field">Email<input type="email" required placeholder="you@email.com"></label><label class="field">Password<input type="password" required minlength="8" placeholder="At least 8 characters"></label>
-  <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div></form>`;
+  ${ath ? '<label class="field">Team code (optional)<input placeholder="From your coach, e.g. EAST15"></label>' : ''}
+  <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div></form>`; };
 
 V['adult-blocked'] = () => `<div class="big-ico">${ICO.lock}</div><h1>This account is for <span>adults</span></h1>
   <p class="lead">Coach, trainer and photographer accounts are for people 18 and older. You can join as an athlete instead, and your coach can add you to their team.</p>
@@ -387,7 +388,9 @@ function bind() {
   f('id-form') && f('id-form').addEventListener('submit', e => { e.preventDefault(); toast('Demo: parent verified'); go('parent-child'); });
   f('child-form') && f('child-form').addEventListener('submit', e => { e.preventDefault(); S.athlete.first = f('ch-first').value.trim(); S.athlete.last = f('ch-last').value.trim().toUpperCase(); if (!S.bracket || S.role === 'parent') S.bracket = 'u13'; S.linked = true; toast('Athlete account created'); go('parent-home'); });
   f('confirm-link') && f('confirm-link').addEventListener('click', () => { S.linked = true; toast('Linked! Your athlete\'s account is unlocked.'); go('parent-home'); });
-  f('adult-form') && f('adult-form').addEventListener('submit', e => { e.preventDefault(); toast('Demo: opening the dashboard'); setTimeout(() => { location.href = S.role === 'media' ? 'media.html' : 'dashboard.html'; }, 700); });
+  f('adult-form') && f('adult-form').addEventListener('submit', e => { e.preventDefault();
+    if (S.role === 'athlete') { S.athlete.first = e.target.querySelector('input').value.trim() || 'Jordan'; toast('Athlete account created'); go('athlete-home'); return; }
+    toast('Demo: opening the dashboard'); setTimeout(() => { location.href = S.role === 'media' ? 'media.html' : 'dashboard.html'; }, 700); });
   f('as-athlete') && f('as-athlete').addEventListener('click', () => { S.role = 'athlete'; afterBracket(); });
   f('restart') && f('restart').addEventListener('click', reset);
 }
