@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sports365 Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--bg); }
+  .demo-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center; }
+  .sim { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .sim select { width: auto; padding: 4px 8px; font-size: 12px; background: #1b1d22; }
+  .sim button { font: 600 12px var(--font-body); color: var(--fg); background: #1b1d22; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 800 20px/1 var(--font-display); text-transform: uppercase; }
+  .brand img { width: 34px; height: 34px; }
+  .brand b { color: var(--accent); }
+  .top a.login { font-size: 14px; font-weight: 600; text-decoration: none; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; padding-block: 36px 60px; }
+  .card { padding: 28px; }
+  .stage { display: grid; gap: 18px; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .steps span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel-2); border-radius: 999px; padding: 4px 10px; }
+  .steps span.on { background: var(--accent); color: var(--accent-ink); }
+  .steps span.done { background: var(--good-soft); color: #86efac; }
+  .stage h1 { font-size: clamp(34px, 5vw, 48px); }
+  .stage h1 span { color: var(--accent); }
+  .lead { color: var(--muted); font-size: 15px; max-width: 60ch; }
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .role { text-align: left; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; color: var(--fg); font-family: inherit; cursor: pointer; display: grid; gap: 4px; }
+  .role:hover { border-color: var(--accent); }
+  .role b { font-size: 16px; }
+  .role span { font-size: 13px; color: var(--muted); }
+  .role .tag { justify-self: start; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-top: 4px; }
+  .tag.free { background: var(--good); color: #fff; }
+  .tag.paid { background: var(--accent); color: var(--accent-ink); }
+  .form { display: grid; gap: 14px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .note { font-size: 12px; color: var(--muted); }
+  .err { font-size: 13px; color: #fca5a5; }
+  .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+  .box.ok { border-color: var(--good); background: #10291a; }
+  .box.warn { border-color: #b45309; background: #2a1606; }
+  .box.info { border-color: #1d4ed8; background: #0f1a33; }
+  .box h3 { font: 700 15px var(--font-body); text-transform: none; letter-spacing: 0; }
+  .box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #d4d6db; }
+  .ck { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--fg); }
+  .ck input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+  .ck small { display: block; color: var(--muted); font-size: 12px; }
+  .methods { display: grid; gap: 8px; }
+  .method { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; }
+  .method input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+  .method b { display: block; font-size: 14px; }
+  .method span { font-size: 12px; color: var(--muted); }
+  .code { display: flex; gap: 8px; }
+  .code input { width: 48px; text-align: center; font: 700 20px var(--font-body); padding: 10px 0; }
+  .big-ico { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(242,107,29,.14); color: var(--accent); }
+  .big-ico svg { width: 30px; height: 30px; }
+  .big-ico.g { background: rgba(22,163,74,.16); color: #86efac; }
+
+  /* Athlete / parent home previews */
+  .home { display: grid; gap: 14px; }
+  .home .hdr { background: var(--accent-deep); border-radius: 12px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home .hdr h2 { font: 700 20px var(--font-body); text-transform: none; letter-spacing: 0; }
+  .home .hdr small { font-size: 12px; color: #fde3d2; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { background: var(--panel-2); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; position: relative; }
+  .tile b { font-size: 14px; }
+  .tile p { font-size: 13px; color: var(--muted); }
+  .tile.locked { opacity: .55; }
+  .tile.locked::after { content: "🔒 Unlocks when a parent links"; justify-self: start; font-size: 10px; font-weight: 700; background: #3a3d45; color: var(--fg); padding: 2px 6px; border-radius: 4px; }
+  .ev { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #3a3d45; }
+  .ev:last-child { border-bottom: 0; }
+  .ev span { color: var(--muted); }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .b-ok { background: var(--good-soft); color: #86efac; }
+  .b-wait { background: var(--warn-soft); color: #fdba74; }
+  .b-lock { background: #3a3d45; color: var(--fg); }
+
+  /* Side panel */
+  .side { position: sticky; top: 16px; display: grid; gap: 14px; }
+  .side .card { padding: 18px; }
+  .side h3 { font: 700 14px var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 8px; }
+  .side p, .side li { font-size: 13px; color: #c9ccd2; }
+  .side ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  .sig { display: grid; gap: 6px; font-size: 13px; }
+  .sig div { display: flex; justify-content: space-between; gap: 8px; }
+  .sig b { color: var(--fg); }
+  .legal { font-size: 11px; color: var(--muted); }
+
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+  @media (max-width: 560px) { .roles, .row2, .row3, .tiles { grid-template-columns: 1fr; } .card { padding: 20px; } .code input { width: 40px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <span>Practice demo · <a href="./">Home page</a> · <a href="dashboard.html">Coach dashboard</a> · <a href="book.html">Public booking page</a> · <a href="media.html">Photographer dashboard</a></span>
+  <span class="sim"><label for="sim-signal">Phone age signal:</label>
+    <select id="sim-signal">
+      <option value="none">None (website sign-up)</option>
+      <option value="u13">Under 13</option>
+      <option value="13-15">13–15</option>
+      <option value="16-17">16–17</option>
+      <option value="18">18+</option>
+    </select>
+    <button type="button" id="reset">Start over</button>
+  </span>
+</div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt=""><span>Sports<b>365</b></span></a>
+  <a class="login" href="dashboard.html">Log in</a>
+</div></header>
+
+<main class="wrap layout">
+  <section class="card" aria-live="polite"><div class="stage" id="stage"></div></section>
+  <aside class="side">
+    <div class="card"><h3>What's happening</h3><div id="explain"></div></div>
+    <div class="card"><h3>Age signal</h3><div class="sig" id="sig"></div><p class="legal" style="margin-top:8px">On iPhone and Android, Sports365 asks the phone for the user's age range (Apple Declared Age Range, Google Play Age Signals). On the website, Sports365 asks for a birth date.</p></div>
+  </aside>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const toastEl = $('#toast'); let tm;
+function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(tm); tm = setTimeout(() => { toastEl.hidden = true; }, 2600); }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICO = {
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  family: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21c0-4 3-6 6-6s6 2 6 6M14 21c0-3 1.5-5 3-5s4 1.5 4 5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+const BRACKET = { u13: 'Under 13', '13-15': '13–15', '16-17': '16–17', '18': '18+' };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/* ---------- state ---------- */
+const S = { step: 'role', role: null, signal: 'none', bracket: null, dobLocked: false, athlete: {}, parent: {}, linked: false, consent: {} };
+function bracketFromDob(y, m, d) {
+  const now = new Date(2026, 11, 16), b = new Date(y, m, d);
+  let age = now.getFullYear() - b.getFullYear();
+  if (now < new Date(now.getFullYear(), m, d)) age--;
+  if (age < 13) return 'u13'; if (age < 16) return '13-15'; if (age < 18) return '16-17'; return '18';
+}
+function go(step) { S.step = step; render(); window.scrollTo(0, 0); }
+
+/* ---------- side panel ---------- */
+const EXPLAIN = {
+  role: ['Everyone picks who they are first.', 'Coaches, trainers and photographers are paid accounts and must be 18+.', 'Parents and athletes are always free.'],
+  age: ['We ask for a birth date with no hint about the "right" answer.', 'Once entered, the birth date can\'t be changed by going back. This stops kids from retrying with a different year.'],
+  'age-adult': ['Paid accounts need an adult. If the birth date says under 18, the person is sent to the athlete path instead.'],
+  u13: ['Under 13: COPPA says we can\'t collect a child\'s personal info without a parent\'s verified consent.', 'So we only ask for a parent\'s email or phone, which COPPA allows for the sole purpose of contacting the parent.', 'Nothing else about the child is saved yet.'],
+  'u13-sent': ['The child\'s sign-up is paused until the parent approves.', 'If the parent doesn\'t respond, the parent\'s contact info is deleted.'],
+  'teen-form': ['Teen accounts collect only what the app needs: first name, last initial, username, password.', 'No phone number, no exact location, no photo yet.'],
+  'teen-link': ['13–15: the account is limited until a parent links.', 'Until then the athlete can only see their team\'s schedule.'],
+  'teen-defaults': ['16–17: the account works right away with teen-safe settings that can\'t be turned off.', 'Linking a parent is strongly encouraged.'],
+  'athlete-home': ['This is what the athlete sees. Locked tiles unlock once a parent links.', 'Coach messages always go to the team or copy the parent. No private adult–minor chats.'],
+  'parent-start': ['Parents get here from the invite link, or by signing up as a parent.', 'Parent accounts are always free.'],
+  'parent-verify': ['Step 1 of verified consent: prove you control this phone or email.'],
+  'parent-consent': ['COPPA requires a clear notice to the parent: what we collect, why, and who sees it.', 'Consent for anything not needed to run the app (like marketing or photo galleries) is asked for separately, and is optional.'],
+  'parent-id': ['COPPA requires a "verifiable" method for under-13s. These are common FTC-approved ways.', 'In the real app this step is handled by a consent provider, so Sports365 never stores card or ID details.'],
+  'parent-child': ['The parent creates the child\'s profile, not the child.', 'For teens, the parent confirms the existing account.'],
+  'parent-home': ['The parent sees everything their athlete sees, plus the controls.', 'The parent can review, download or delete their child\'s info at any time.'],
+  'adult-form': ['18+ accounts sign up normally.']
+};
+function renderSide() {
+  $('#explain').innerHTML = `<ul>${(EXPLAIN[S.step] || []).map(t => `<li>${t}</li>`).join('')}</ul>`;
+  const src = S.signal !== 'none' ? 'Phone (age signal)' : S.bracket ? 'Birth date' : '—';
+  $('#sig').innerHTML = `<div><span>Source</span><b>${src}</b></div><div><span>Age range</span><b>${S.bracket ? BRACKET[S.bracket] : 'Not known yet'}</b></div><div><span>Account type</span><b>${S.role ? { coach: 'Coach / trainer', media: 'Photographer', parent: 'Parent', athlete: 'Athlete' }[S.role] : '—'}</b></div><div><span>Parent linked</span><b>${S.linked ? 'Yes' : S.bracket && S.bracket !== '18' && S.role === 'athlete' ? 'Not yet' : '—'}</b></div>`;
+}
+
+/* ---------- screens ---------- */
+const V = {};
+function steps(list, cur) { return `<div class="steps">${list.map((s, i) => `<span class="${i < cur ? 'done' : i === cur ? 'on' : ''}">${s}</span>`).join('')}</div>`; }
+
+V.role = () => `${steps(['Who you are', 'Age', 'Account'], 0)}
+  <h1>Join <span>Sports365</span></h1><p class="lead">Pick the option that fits you best.</p>
+  <div class="roles">
+    <button class="role" type="button" data-role="coach"><b>Coach or trainer</b><span>Manage teams, schedules and bookings</span><span class="tag paid">30-DAY FREE TRIAL</span></button>
+    <button class="role" type="button" data-role="media"><b>Photographer or videographer</b><span>Get booked and deliver team galleries</span><span class="tag paid">30-DAY FREE TRIAL</span></button>
+    <button class="role" type="button" data-role="parent"><b>Parent or guardian</b><span>Follow your athlete's schedule, sessions and progress</span><span class="tag free">ALWAYS FREE</span></button>
+    <button class="role" type="button" data-role="athlete"><b>Athlete</b><span>See your team, workouts and highlights</span><span class="tag free">ALWAYS FREE</span></button>
+  </div>
+  <p class="note">Joining a team? If your coach sent you an invite, open that link instead so you land on the right team.</p>`;
+
+V.age = () => {
+  const adult = S.role === 'coach' || S.role === 'media';
+  const yrs = Array.from({ length: 80 }, (_, i) => 2026 - i);
+  return `${steps(['Who you are', 'Age', 'Account'], 1)}
+  <h1>When's your <span>birthday?</span></h1>
+  <p class="lead">${adult ? 'We use this to confirm the account holder is an adult.' : 'We use this to set up the right kind of account for you.'}</p>
+  ${S.dobLocked ? `<div class="box warn"><h3>A birth date was already entered on this device</h3><p class="note" style="color:#fed7aa">To change it, ask a parent to help, or contact support.</p></div>` : `
+  <form class="form" id="dob-form"><div class="row3">
+    <label class="field">Month<select id="dob-m" required><option value="">Month</option>${MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('')}</select></label>
+    <label class="field">Day<select id="dob-d" required><option value="">Day</option>${Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
+    <label class="field">Year<select id="dob-y" required><option value="">Year</option>${yrs.map(y => `<option>${y}</option>`).join('')}</select></label>
+  </div><p class="err" id="dob-err" hidden>Pick a month, day and year.</p>
+  <div class="btns"><button class="btn btn-primary" type="submit">Continue</button><button class="btn btn-ghost" type="button" data-go="role">Back</button></div></form>`}`;
+};
+
+V.u13 = () => `${steps(['Who you are', 'Age', 'Parent'], 2)}
+  <div class="big-ico">${ICO.family}</div>
+  <h1>Let's get a <span>parent</span> to set this up</h1>
+  <p class="lead">Athletes under 13 need a parent or guardian to create their account. Enter their email or phone and we'll send them a link.</p>
+  <form class="form" id="u13-form">
+    <label class="field">Parent's email or mobile number<input id="p-contact" required placeholder="parent@email.com or (555) 555-0123"></label>
+    <p class="note">We'll only use this to ask your parent for permission. We won't save anything about you until they say yes.</p>
+    <div class="btns"><button class="btn btn-primary" type="submit">Send to my parent</button></div>
+  </form>`;
+
+V['u13-sent'] = () => `<div class="big-ico g">${ICO.mail}</div>
+  <h1>Sent! Now <span>hand it off</span></h1>
+  <p class="lead">We sent a link to <b>${esc(S.parent.contact || 'your parent')}</b>. Once they approve, you'll be able to log in.</p>
+  <div class="box info"><h3>Demo: see what the parent gets</h3><p class="note" style="color:#bfdbfe">Click below to follow the parent's invite link.</p><div class="btns"><button class="btn btn-primary" type="button" data-go="parent-start">Open the parent's invite →</button></div></div>`;
+
+V['teen-form'] = () => `${steps(['Who you are', 'Age', 'Account'], 2)}
+  <h1>Create your <span>athlete</span> account</h1>
+  <p class="lead">${S.bracket === '13-15' ? 'After this, you\'ll link a parent to unlock everything.' : 'Your account starts with teen-safe settings.'}</p>
+  <form class="form" id="teen-form">
+    <div class="row2"><label class="field">First name<input id="t-first" required value="${esc(S.athlete.first || '')}" placeholder="Jordan"></label><label class="field">Last initial<input id="t-last" required maxlength="1" value="${esc(S.athlete.last || '')}" placeholder="M"></label></div>
+    <label class="field">Username<input id="t-user" required placeholder="jordan.hoops"></label>
+    <label class="field">Password<input id="t-pass" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+    <label class="field">Team code (optional)<input id="t-team" placeholder="From your coach, e.g. EAST15"></label>
+    <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div>
+  </form>`;
+
+V['teen-link'] = () => `${steps(['Who you are', 'Age', 'Account', 'Parent'], 3)}
+  <div class="big-ico">${ICO.family}</div>
+  <h1>Link a <span>parent</span> to unlock</h1>
+  <p class="lead">Your account is created, ${esc(S.athlete.first || 'athlete')}! For ages 13–15, a parent needs to link before you can message, book sessions or see highlights. Until then you can view your team's schedule.</p>
+  <form class="form" id="link-form"><label class="field">Parent's email or mobile number<input id="p-contact" required placeholder="parent@email.com"></label>
+  <div class="btns"><button class="btn btn-primary" type="submit">Send link to my parent</button><button class="btn btn-ghost" type="button" data-go="athlete-home">Skip for now</button></div></form>`;
+
+V['teen-defaults'] = () => `${steps(['Who you are', 'Age', 'Account', 'Safety'], 3)}
+  <div class="big-ico g">${ICO.shield}</div>
+  <h1>You're in, <span>${esc(S.athlete.first || 'athlete')}</span></h1>
+  <p class="lead">Because you're under 18, these settings are always on:</p>
+  <div class="box ok"><ul>
+    <li>Your profile is only visible to your own teams</li>
+    <li>Adults can't send you private messages. Coach messages go to your team or copy your parent</li>
+    <li>No ads, and we never sell your info</li>
+    <li>Your exact location is never shared</li>
+    <li>Team photos stay private to your team</li>
+  </ul></div>
+  <form class="form" id="link-form"><label class="field">Link a parent (recommended)<input id="p-contact" placeholder="parent@email.com"></label>
+  <div class="btns"><button class="btn btn-primary" type="submit">Send link</button><button class="btn btn-ghost" type="button" data-go="athlete-home">Go to my home</button></div></form>`;
+
+V['athlete-home'] = () => {
+  const limited = S.bracket === '13-15' && !S.linked, u13 = S.bracket === 'u13';
+  return `<div class="home"><div class="hdr"><div><small>${u13 ? 'Managed by your parent' : 'Athlete account'} · ${BRACKET[S.bracket] || ''}</small><h2>Hey ${esc(S.athlete.first || 'Jordan')} 👋</h2></div>
+    <span class="badge ${S.linked ? 'b-ok' : 'b-wait'}">${S.linked ? 'Parent linked' : 'Parent not linked'}</span></div>
+  ${limited ? `<div class="box warn"><h3>Your account is limited</h3><p class="note" style="color:#fed7aa">Link a parent to unlock messages, sessions and highlights.</p><div class="btns"><button class="btn btn-primary btn-sm" type="button" data-go="teen-link">Link a parent</button></div></div>` : ''}
+  <div class="tiles">
+    <div class="tile"><b>Team schedule · Eastside Elite 15U</b><div class="ev"><b>Practice</b><span>Mon 6:30 PM</span></div><div class="ev"><b>Practice</b><span>Wed 6:30 PM</span></div><div class="ev"><b>Game vs. Northgate</b><span>Sat 1:00 PM</span></div></div>
+    <div class="tile${limited ? ' locked' : ''}"><b>Workouts from Coach Jordan</b><p>200 form shots · Left-hand finishing ladder</p><p>Due Sunday</p></div>
+    <div class="tile${limited ? ' locked' : ''}"><b>Highlights</b><p>12 photos from Saturday's game</p><p>Private to your team</p></div>
+    <div class="tile${limited ? ' locked' : ''}"><b>Team messages</b><p>"Bring white and black jerseys." · Coach Jordan</p><p>Parents are copied on coach messages</p></div>
+  </div>
+  <div class="btns">${!S.linked ? '<button class="btn btn-ghost btn-sm" type="button" data-go="parent-start">Demo: open the parent\'s invite →</button>' : ''}<button class="btn btn-ghost btn-sm" type="button" data-go="parent-home">See the parent's view →</button></div></div>`;
+};
+
+V['parent-start'] = () => {
+  const invited = S.role === 'athlete';
+  return `${steps(['Verify', 'Consent', 'Athlete'], 0)}
+  ${invited ? `<div class="box info"><h3>${esc(S.athlete.first ? S.athlete.first + ' ' + (S.athlete.last ? S.athlete.last + '.' : '') : 'Your athlete')} asked you to join Sports365</h3><p class="note" style="color:#bfdbfe">You're seeing this because your athlete entered your ${S.parent.contact && S.parent.contact.includes('@') ? 'email' : 'contact info'}. If you don't recognize this, ignore it and we'll delete your info.</p></div>` : ''}
+  <h1>Create your <span>parent</span> account</h1><p class="lead">Free forever. Follow schedules, sessions and progress for every athlete in your family.</p>
+  <form class="form" id="parent-form">
+    <div class="row2"><label class="field">Your first name<input id="pa-first" required placeholder="Maria"></label><label class="field">Last name<input id="pa-last" required placeholder="Miles"></label></div>
+    <label class="field">Mobile number<input id="pa-phone" type="tel" required placeholder="(555) 555-0123"></label>
+    <label class="field">Email<input id="pa-email" type="email" required value="${S.parent.contact && S.parent.contact.includes('@') ? esc(S.parent.contact) : ''}" placeholder="you@email.com"></label>
+    <label class="field">Password<input id="pa-pass" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+    <label class="ck"><input type="checkbox" id="pa-adult" required><span>I'm 18 or older and the parent or legal guardian of this athlete.</span></label>
+    <div class="btns"><button class="btn btn-primary" type="submit">Text me a code</button></div>
+  </form>`;
+};
+
+V['parent-verify'] = () => `${steps(['Verify', 'Consent', 'Athlete'], 0)}
+  <h1>Enter the <span>code</span></h1><p class="lead">We texted a 6-digit code to ${esc(S.parent.phone || 'your phone')}. <span class="note">(Demo: type any 6 digits.)</span></p>
+  <form class="form" id="code-form"><div class="code">${Array.from({ length: 6 }, (_, i) => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}" class="cd" required>`).join('')}</div>
+  <div class="btns"><button class="btn btn-primary" type="submit">Verify</button><button class="btn btn-ghost" type="button" data-toast="Demo: a new code was sent">Resend code</button></div></form>`;
+
+V['parent-consent'] = () => `${steps(['Verify', 'Consent', 'Athlete'], 1)}
+  <h1>Your <span>permission</span></h1><p class="lead">Here's exactly what Sports365 collects about your athlete and who sees it.</p>
+  <div class="box"><h3>What we collect</h3><ul><li>First name, last initial, birth year and sport</li><li>Team schedule, attendance and sessions with their coach</li><li>Progress notes and workouts from their coach or trainer</li></ul>
+  <h3>Who sees it</h3><ul><li>Only you, your athlete, and the coaches of teams you approve</li><li>Never sold, never used for ads</li></ul>
+  <h3>Your controls</h3><ul><li>Review, download or delete your athlete's info any time</li><li>Remove a coach's access at any time</li></ul></div>
+  <form class="form" id="consent-form">
+    <label class="ck"><input type="checkbox" id="c-core" required><span>I agree to let Sports365 collect and use this info to run my athlete's account. <small>Required. You can withdraw it at any time.</small></span></label>
+    <label class="ck"><input type="checkbox" id="c-photo"><span>Allow my athlete to appear in team photo galleries. <small>Optional. Galleries are private to the team.</small></span></label>
+    <label class="ck"><input type="checkbox" id="c-mkt"><span>Send me Sports365 news and offers. <small>Optional. Never sent to your athlete.</small></span></label>
+    <div class="btns"><button class="btn btn-primary" type="submit">I agree</button><button class="btn btn-ghost" type="button" data-toast="Demo: the request is declined and the athlete's info is deleted">Decline</button></div>
+  </form>`;
+
+V['parent-id'] = () => `${steps(['Verify', 'Consent', 'Athlete'], 1)}
+  <h1>Confirm you're an <span>adult</span></h1><p class="lead">For athletes under 13, the law requires one more check. Pick one.</p>
+  <form class="form" id="id-form"><div class="methods">
+    <label class="method"><input type="radio" name="vm" value="card" checked><span><b>Card check</b><span>A $0 authorization on a debit or credit card. Nothing is charged.</span></span></label>
+    <label class="method"><input type="radio" name="vm" value="id"><span><b>Photo ID + selfie</b><span>Checked by our verification partner, then deleted.</span></span></label>
+    <label class="method"><input type="radio" name="vm" value="kba"><span><b>Answer a few questions</b><span>Knowledge-based questions only an adult would know.</span></span></label>
+  </div><p class="note">Demo only. In the real app a trusted consent provider runs this step, so Sports365 never sees card or ID details.</p>
+  <div class="btns"><button class="btn btn-primary" type="submit">Verify</button></div></form>`;
+
+V['parent-child'] = () => {
+  const u13 = S.bracket === 'u13' || !S.bracket;
+  return `${steps(['Verify', 'Consent', 'Athlete'], 2)}
+  <h1>${u13 ? 'Set up your <span>athlete</span>' : 'Confirm your <span>athlete</span>'}</h1>
+  ${u13 ? `<form class="form" id="child-form"><div class="row2"><label class="field">Athlete's first name<input id="ch-first" required value="${esc(S.athlete.first || '')}" placeholder="Ava"></label><label class="field">Last initial<input id="ch-last" maxlength="1" required placeholder="R"></label></div>
+    <div class="row2"><label class="field">Birth year<select id="ch-year" required>${Array.from({ length: 14 }, (_, i) => 2021 - i).map(y => `<option>${y}</option>`).join('')}</select></label><label class="field">Sport<select id="ch-sport"><option>Basketball</option><option>Soccer</option><option>Baseball</option><option>Football</option><option>Volleyball</option><option>Other</option></select></label></div>
+    <label class="field">Team code (optional)<input id="ch-team" placeholder="From the coach, e.g. EAST15"></label>
+    <label class="ck"><input type="checkbox" id="ch-login" checked><span>Let my athlete log in on their own device <small>You'll set their sign-in. You can turn this off any time.</small></span></label>
+    <div class="btns"><button class="btn btn-primary" type="submit">Finish</button></div></form>`
+  : `<div class="box"><div class="ev"><b>${esc(S.athlete.first || 'Jordan')} ${esc(S.athlete.last || 'M')}.</b><span>Athlete · ${BRACKET[S.bracket]}</span></div><div class="ev"><b>Team</b><span>Eastside Elite 15U</span></div></div>
+    <div class="btns"><button class="btn btn-primary" type="button" id="confirm-link">Link my account</button><button class="btn btn-ghost" type="button" data-toast="Demo: the link is declined and your athlete is notified">This isn't my athlete</button></div>`}`;
+};
+
+V['parent-home'] = () => `<div class="home"><div class="hdr"><div><small>Parent account · free</small><h2>Hi ${esc(S.parent.first || 'Maria')}</h2></div><span class="badge b-ok">1 athlete linked</span></div>
+  <div class="tiles">
+    <div class="tile"><b>${esc(S.athlete.first || 'Jordan')}'s week</b><div class="ev"><b>Practice</b><span>Mon 6:30 PM</span></div><div class="ev"><b>Private session · Coach Jordan</b><span>Tue 5:00 PM</span></div><div class="ev"><b>Game vs. Northgate</b><span>Sat 1:00 PM</span></div></div>
+    <div class="tile"><b>Latest progress note</b><p>"Left-hand finishes up to 7 of 10. Next: off-hand floaters." · Coach Jordan</p></div>
+    <div class="tile"><b>Forms</b><p><span class="badge b-wait">1 to sign</span> Liability waiver 2026–27</p></div>
+    <div class="tile"><b>Privacy controls</b><p>Photo galleries: <b>${S.consent.photo ? 'On' : 'Off'}</b></p><p>Coaches with access: <b>Coach Jordan</b></p><div class="btns"><button class="btn btn-ghost btn-sm" type="button" data-toast="Demo: download a copy of your athlete's info">Download info</button><button class="btn btn-ghost btn-sm" type="button" data-toast="Demo: you'd confirm before anything is deleted">Delete account</button></div></div>
+  </div>
+  <div class="btns"><button class="btn btn-ghost btn-sm" type="button" data-go="athlete-home">See ${esc(S.athlete.first || 'the athlete')}'s view →</button><button class="btn btn-ghost btn-sm" type="button" id="restart">Try another age</button></div></div>`;
+
+V['adult-form'] = () => `${steps(['Who you are', 'Age', 'Account'], 2)}
+  <h1>Start your <span>30-day</span> free trial</h1><p class="lead">No credit card needed.</p>
+  <form class="form" id="adult-form"><div class="row2"><label class="field">First name<input required placeholder="Jordan"></label><label class="field">Last name<input required placeholder="Reed"></label></div>
+  <label class="field">Email<input type="email" required placeholder="you@email.com"></label><label class="field">Password<input type="password" required minlength="8" placeholder="At least 8 characters"></label>
+  <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div></form>`;
+
+V['adult-blocked'] = () => `<div class="big-ico">${ICO.lock}</div><h1>This account is for <span>adults</span></h1>
+  <p class="lead">Coach, trainer and photographer accounts are for people 18 and older. You can join as an athlete instead, and your coach can add you to their team.</p>
+  <div class="btns"><button class="btn btn-primary" type="button" id="as-athlete">Join as an athlete</button></div>`;
+
+/* ---------- routing logic ---------- */
+function afterBracket() {
+  const adult = S.role === 'coach' || S.role === 'media';
+  if (adult) return go(S.bracket === '18' ? 'adult-form' : 'adult-blocked');
+  if (S.role === 'parent') return go(S.bracket === '18' ? 'parent-start' : 'adult-blocked');
+  if (S.bracket === 'u13') return go('u13');
+  if (S.bracket === '18') return go('adult-form');
+  go('teen-form');
+}
+function pickRole(r) {
+  S.role = r;
+  if (r === 'parent' && S.signal === 'none') { S.bracket = null; return go('age'); }
+  if (S.signal !== 'none') { S.bracket = S.signal; toast(`Age range from the phone: ${BRACKET[S.bracket]}. No birth date needed.`); return afterBracket(); }
+  go('age');
+}
+
+function render() { $('#stage').innerHTML = V[S.step](); renderSide(); bind(); }
+function bind() {
+  const f = id => document.getElementById(id);
+  f('dob-form') && f('dob-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const m = f('dob-m').value, d = f('dob-d').value, y = f('dob-y').value;
+    if (m === '' || !d || !y) { f('dob-err').hidden = false; return; }
+    S.bracket = bracketFromDob(+y, +m, +d); S.dobLocked = true; afterBracket();
+  });
+  f('u13-form') && f('u13-form').addEventListener('submit', e => { e.preventDefault(); S.parent.contact = f('p-contact').value.trim(); go('u13-sent'); });
+  f('teen-form') && f('teen-form').addEventListener('submit', e => { e.preventDefault(); S.athlete.first = f('t-first').value.trim(); S.athlete.last = f('t-last').value.trim().toUpperCase(); go(S.bracket === '13-15' ? 'teen-link' : 'teen-defaults'); });
+  f('link-form') && f('link-form').addEventListener('submit', e => {
+    e.preventDefault(); const v = f('p-contact').value.trim();
+    if (!v) { toast('Enter a parent\'s email or phone, or skip for now'); return; }
+    S.parent.contact = v; toast('Demo: link sent to your parent'); go('athlete-home');
+  });
+  f('parent-form') && f('parent-form').addEventListener('submit', e => { e.preventDefault(); S.parent.first = f('pa-first').value.trim(); S.parent.phone = f('pa-phone').value.trim(); go('parent-verify'); });
+  if (f('code-form')) {
+    const cds = [...document.querySelectorAll('.cd')];
+    cds.forEach((c, i) => c.addEventListener('input', () => { c.value = c.value.replace(/\D/g, '').slice(0, 1); if (c.value && cds[i + 1]) cds[i + 1].focus(); }));
+    cds[0].focus();
+    f('code-form').addEventListener('submit', e => { e.preventDefault(); go('parent-consent'); });
+  }
+  f('consent-form') && f('consent-form').addEventListener('submit', e => { e.preventDefault(); S.consent = { photo: f('c-photo').checked, mkt: f('c-mkt').checked }; go((S.bracket === 'u13' || !S.bracket || S.role === 'parent') ? 'parent-id' : 'parent-child'); });
+  f('id-form') && f('id-form').addEventListener('submit', e => { e.preventDefault(); toast('Demo: parent verified'); go('parent-child'); });
+  f('child-form') && f('child-form').addEventListener('submit', e => { e.preventDefault(); S.athlete.first = f('ch-first').value.trim(); S.athlete.last = f('ch-last').value.trim().toUpperCase(); if (!S.bracket || S.role === 'parent') S.bracket = 'u13'; S.linked = true; toast('Athlete account created'); go('parent-home'); });
+  f('confirm-link') && f('confirm-link').addEventListener('click', () => { S.linked = true; toast('Linked! Your athlete\'s account is unlocked.'); go('parent-home'); });
+  f('adult-form') && f('adult-form').addEventListener('submit', e => { e.preventDefault(); toast('Demo: opening the dashboard'); setTimeout(() => { location.href = S.role === 'media' ? 'media.html' : 'dashboard.html'; }, 700); });
+  f('as-athlete') && f('as-athlete').addEventListener('click', () => { S.role = 'athlete'; afterBracket(); });
+  f('restart') && f('restart').addEventListener('click', reset);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.role) { pickRole(t.dataset.role); return; }
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); return; }
+  if (t.dataset.toast) { toast(t.dataset.toast); }
+});
+function reset() { Object.assign(S, { step: 'role', role: null, bracket: null, dobLocked: false, athlete: {}, parent: {}, linked: false, consent: {} }); render(); }
+$('#reset').addEventListener('click', reset);
+$('#sim-signal').addEventListener('change', e => { S.signal = e.target.value; reset(); toast(S.signal === 'none' ? 'Website sign-up: asks for a birth date' : `Simulating a phone that reports ${BRACKET[S.signal]}`); });
+render();
+</script>
+</body>
+</html>
