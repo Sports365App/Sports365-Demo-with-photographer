@@ -103,7 +103,7 @@
 </head>
 <body>
 <div class="demo-bar">
-  <span>Practice demo · <a href="./">Home page</a> · <a href="dashboard.html">Coach dashboard</a> · <a href="book.html">Public booking page</a> · <a href="media.html">Photographer dashboard</a></span>
+  <span>Practice demo · <a href="./">Home page</a> · <a href="dashboard.html">Coach dashboard</a> · <a href="book.html">Public booking page</a> · <a href="media.html">Photographer dashboard</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
   <span class="sim"><label for="sim-signal">Phone age signal:</label>
     <select id="sim-signal">
       <option value="none">None (website sign-up)</option>
@@ -162,18 +162,18 @@ const EXPLAIN = {
   age: ['We ask for a birth date with no hint about the "right" answer.', 'Once entered, the birth date can\'t be changed by going back. This stops kids from retrying with a different year.'],
   'age-adult': ['Paid accounts need an adult. If the birth date says under 18, the person is sent to the athlete path instead.'],
   u13: ['Under 13: COPPA says we can\'t collect a child\'s personal info without a parent\'s verified consent.', 'So we only ask for a parent\'s email or phone, which COPPA allows for the sole purpose of contacting the parent.', 'Nothing else about the child is saved yet.'],
-  'u13-sent': ['The child\'s sign-up is paused until the parent approves.', 'If the parent doesn\'t respond, the parent\'s contact info is deleted.'],
-  'teen-form': ['Teen accounts collect only what the app needs: first name, last initial, username, password.', 'No phone number, no exact location, no photo yet.'],
+  'u13-sent': ['The child\'s sign-up is paused until the parent approves.', 'If the parent doesn\'t respond within 14 days, the parent\'s contact info is deleted (see Privacy Policy, section 7).'],
+  'teen-form': ['Teen accounts collect only what the app needs: first name, last initial, username, password.', 'No phone number, no exact location, no photo yet.', 'NEW: a required checkbox to agree to the Terms and Privacy Policy. The app saves when and which version they agreed to.'],
   'teen-link': ['13–15: the account is limited until a parent links.', 'Until then the athlete can only see their team\'s schedule.'],
   'teen-defaults': ['16–17: the account works right away with teen-safe settings that can\'t be turned off.', 'Linking a parent is strongly encouraged.'],
   'athlete-home': ['This is what the athlete sees. Locked tiles unlock once a parent links.', 'Coach messages always go to the team or copy the parent. No private adult–minor chats.'],
-  'parent-start': ['Parents get here from the invite link, or by signing up as a parent.', 'Parent accounts are always free.'],
+  'parent-start': ['Parents get here from the invite link, or by signing up as a parent.', 'Parent accounts are always free.', 'NEW: required agreement to the Terms and Privacy Policy.', 'NEW: a separate, optional opt-in for reminder texts, with STOP/HELP wording, as federal texting rules require.'],
   'parent-verify': ['Step 1 of verified consent: prove you control this phone or email.'],
   'parent-consent': ['COPPA requires a clear notice to the parent: what we collect, why, and who sees it.', 'Consent for anything not needed to run the app (like marketing or photo galleries) is asked for separately, and is optional.'],
   'parent-id': ['COPPA requires a "verifiable" method for under-13s. These are common FTC-approved ways.', 'In the real app this step is handled by a consent provider, so Sports365 never stores card or ID details.'],
   'parent-child': ['The parent creates the child\'s profile, not the child.', 'For teens, the parent confirms the existing account.'],
   'parent-home': ['The parent sees everything their athlete sees, plus the controls.', 'The parent can review, download or delete their child\'s info at any time.'],
-  'adult-form': ['18+ accounts sign up normally.', 'Coach, trainer and photographer accounts start a 30-day free trial. Athlete and parent accounts are always free.']
+  'adult-form': ['18+ accounts sign up normally.', 'NEW: required agreement to the Terms and Privacy Policy, plus a clear note that the trial turns into a paid plan unless cancelled (state auto-renewal laws).', 'Coach, trainer and photographer accounts start a 30-day free trial. Athlete and parent accounts are always free.']
 };
 function renderSide() {
   $('#explain').innerHTML = `<ul>${(EXPLAIN[S.step] || []).map(t => `<li>${t}</li>`).join('')}</ul>`;
@@ -233,6 +233,7 @@ V['teen-form'] = () => `${steps(['Who you are', 'Age', 'Account'], 2)}
     <label class="field">Username<input id="t-user" required placeholder="jordan.hoops"></label>
     <label class="field">Password<input id="t-pass" type="password" required minlength="8" placeholder="At least 8 characters"></label>
     <label class="field">Team code (optional)<input id="t-team" placeholder="From your coach, e.g. EAST15"></label>
+    <label class="ck"><input type="checkbox" required class="agree"><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. <small>Required. We save the date and version you agreed to.</small></span></label>
     <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div>
   </form>`;
 
@@ -282,6 +283,9 @@ V['parent-start'] = () => {
     <label class="field">Email<input id="pa-email" type="email" required value="${S.parent.contact && S.parent.contact.includes('@') ? esc(S.parent.contact) : ''}" placeholder="you@email.com"></label>
     <label class="field">Password<input id="pa-pass" type="password" required minlength="8" placeholder="At least 8 characters"></label>
     <label class="ck"><input type="checkbox" id="pa-adult" required><span>I'm 18 or older and the parent or legal guardian of this athlete.</span></label>
+    <label class="ck"><input type="checkbox" required class="agree"><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. <small>Required. We save the date and version you agreed to.</small></span></label>
+    <label class="ck"><input type="checkbox" id="pa-sms"><span>Text me schedule reminders and team updates. <small>Optional. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</small></span></label>
+    <p class="note">We'll text a one-time code to verify this number. That text is sent only for sign-in.</p>
     <div class="btns"><button class="btn btn-primary" type="submit">Text me a code</button></div>
   </form>`;
 };
@@ -339,6 +343,8 @@ V['adult-form'] = () => { const ath = S.role === 'athlete'; return `${steps(['Wh
   <form class="form" id="adult-form"><div class="row2"><label class="field">First name<input required placeholder="Jordan"></label><label class="field">Last name<input required placeholder="Reed"></label></div>
   <label class="field">Email<input type="email" required placeholder="you@email.com"></label><label class="field">Password<input type="password" required minlength="8" placeholder="At least 8 characters"></label>
   ${ath ? '<label class="field">Team code (optional)<input placeholder="From your coach, e.g. EAST15"></label>' : ''}
+  <label class="ck"><input type="checkbox" required class="agree"><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. <small>Required. We save the date and version you agreed to.</small></span></label>
+  ${ath ? '' : '<p class="note">Your 30-day trial turns into a paid plan unless you cancel. We\'ll email you before it ends. Cancel anytime in Subscriptions.</p>'}
   <div class="btns"><button class="btn btn-primary" type="submit">Create account</button></div></form>`; };
 
 V['adult-blocked'] = () => `<div class="big-ico">${ICO.lock}</div><h1>This account is for <span>adults</span></h1>
